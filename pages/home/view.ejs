@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+    <link rel="manifest" href="/site.webmanifest">
+    <meta property="og:image" content="<%-process.env.URLSTART%>/shareable.jpg" />
+    <meta name="twitter:image" content="<%-process.env.URLSTART%>/shareable.jpg" />
+
+    <!--metadata-->
+    <meta property="og:site_name" content="One-Click Postediting" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="keywords" content="" />
+    <title>One-Click Postediting</title>
+    <meta property="og:title" content="One-Click Postediting" />
+    <meta name="twitter:title" content="One-Click Postediting" />
+    <meta name="description" content="A proof-of-concept app for one-click postediting, an experimental technique to (hopefully) make machine translation postediting less boring". />
+    <meta property="og:description" content="A proof-of-concept app for one-click postediting, an experimental technique to (hopefully) make machine translation postediting less boring"." />
+    <meta name="twitter:description" content="A proof-of-concept app for one-click postediting, an experimental technique to (hopefully) make machine translation postediting less boring"." />
+    <meta property="og:url" content="<%-process.env.URLSTART%>/" />
+    <meta name="twitter:url" content="<%-process.env.URLSTART%>/" />
+
+    <!--scripts etc.-->
+    <link rel="stylesheet" href="/icons.css"/>
+    <link rel="stylesheet" href="/home/styles.css"/>
+    <script src="/home/scripts.js"></script>
+  </head>
+  <body>
+    <h1>One-Click Postediting</h1>
+
+    <form name="translation">
+      <h2>Translation</h2>
+      <textarea name="input" spellcheck="false"></textarea>
+      <button>Translate!</button>
+      <textarea name="output" spellcheck="false" style="white-space:nowrap"></textarea>
+    </form>
+
+    <form name="suggestification">
+      <h2>Suggestification</h2>
+      <input class="long" name="input" spellcheck="false"/>   
+      <button>Suggestify!</button>
+      <textarea name="output" spellcheck="false" style="white-space:nowrap"></textarea>
+    </form>
+
+    <form name="retranslation">
+      <h2>Retranslation</h2>
+      <input class="long" name="input" spellcheck="false"/>   
+      Change the translation of <input class="short" name="source_word" spellcheck="false"/>
+      from <input class="short" name="target_word_from" spellcheck="false"/>
+      into <input class="short" name="target_word_into" spellcheck="false"/>
+      <button>Retranslate!</button>
+      <input name="output" class="long" spellcheck="false"/>
+    </form>
+
+  </body>
+</html>

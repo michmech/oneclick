@@ -1,0 +1,21 @@
+textarea {
+  font: inherit;
+  box-sizing: border-box;
+  width: 100%;
+  resize: vertical;
+  height: 10em;
+  min-height: 2em;
+}
+input.long {
+  font: inherit;
+  box-sizing: border-box;
+  width: 100%;
+}
+input.short {
+  font: inherit;
+  box-sizing: border-box;
+  width: 10em;
+}
+button {
+  font: inherit;
+}

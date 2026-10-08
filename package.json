@@ -1,0 +1,11 @@
+{
+  "type": "module",
+  "dependencies": {
+    "ejs": "^3.1.6",
+    "express": "^4.17.2",
+    "openai": "^7.30.1"
+  },
+  "scripts": {
+    "dev": "node --env-file=.dev.env app.js"
+  }
+}
