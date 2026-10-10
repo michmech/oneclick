@@ -28,12 +28,16 @@
     <link rel="stylesheet" href="/icons.css"/>
     <link rel="stylesheet" href="/home/styles.css"/>
     <script src="/home/scripts.js"></script>
+
+    <!--components-->
+    <link rel="stylesheet" href="/c-posteditor.css"/>
+    <script type="module" src="/c-posteditor.js"></script>
   </head>
   <body>
     
     <header>
       <div class="oval">
-        <h1><a href="/">Oneclick</a></h1>
+        <h1><a href="/">ONECLICK</a></h1>
         <a class="about" href="#">About</a>
         <nav>
           <button id="btnInput" class="current">1. Input</button>
@@ -65,7 +69,13 @@
       <button class="bigButton">Translate</button>
     </main>
 
+    <main id="mainWait" style="display: none;">
+      <div class="loader"></div>
+      <div>Translating...</div>
+    </main>
+
     <main id="mainWork" style="display: none;">
+      <c-posteditor></c-posteditor>
       <button class="bigButton">Finish</button>
     </main>
 

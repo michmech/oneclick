@@ -33,8 +33,9 @@ header > div.oval {
   border-radius: 25px;
   border: 1px solid #999999;
   box-shadow: 2px 2px 0px #cccccc;
-  text-align: left;
+  text-align: center;
   background-color: #ffffff;
+  position: relative;
 }
 header > div.oval a {
   color: #333333;
@@ -46,7 +47,9 @@ header > div.oval a:active {
   left: 1px;
 }
 header > div.oval > h1 {
-  float: left;
+  position: absolute;
+  top: 0px;
+  left: 0px;
   font-size: 1em;
   font-weight: bold;
   margin: 0px;
@@ -62,7 +65,9 @@ header > div.oval > h1 > a {
   border-radius: 20px 0px 0px 20px;
 }
 header > div.oval > a.about {
-  float: right;
+  position: absolute;
+  top: 0px;
+  right: 0px;
   padding: 12px 20px 12px 10px;
   border-radius: 0px 20px 20px 0px;
 }
@@ -156,8 +161,23 @@ main#mainInput div.langs > div.lang > select {
   cursor: pointer;
 }
 
-main#mainWork {
+main#mainWait {
   max-width: auto;
+  margin: 0px auto;
+  text-align: center;
+}
+main#mainWait div.loader {
+  background-image: url(preloader.gif);
+  height: 10px;
+  background-size: auto 10px;
+  background-repeat: no-repeat;
+  background-position: center;
+  margin-top: 35vh;
+  margin-bottom: 40px;
+}
+
+main#mainWork {
+  max-width: 900px;
   margin: 0px auto;
   text-align: center;
 }
