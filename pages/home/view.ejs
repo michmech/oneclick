@@ -37,7 +37,7 @@
         <a class="about" href="#">About</a>
         <nav>
           <button id="btnInput" class="current">1. Input</button>
-          <button id="btnPostedit" disabled>2. Postedit</button>
+          <button id="btnWork" disabled>2. Postedit</button>
           <button id="btnOutput" disabled>3. Output</button>
         </nav>
       </div>
@@ -65,9 +65,14 @@
       <button class="bigButton">Translate</button>
     </main>
 
+    <main id="mainWork" style="display: none;">
+      <button class="bigButton">Finish</button>
+    </main>
 
-
-
+    <main id="mainOutput" style="display: none;">
+      <textarea class="bigTextarea" spellcheck="false"></textarea>
+      <button id="btnCopy"><span class="icon copy"></span> Copy</button>
+    </main>
 
   </body>
 </html>

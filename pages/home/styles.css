@@ -7,7 +7,7 @@
 }
 body {
   font-family: 'IBM Plex Sans', sans-serif;
-  background-color: #ffffff;
+  background-color: #fbffff;
   margin: 0; padding: 35px;
   font-size: 1rem;
   color: #000000;
@@ -22,7 +22,7 @@ header {
   top: 0px;
   left: 0px;
   right: 0px;
-  background-color: #ffffff;
+  background-color: #fbffff;
   box-sizing: border-box;
   padding: 20px 20px 0px 20px;
   box-shadow: 0px 5px 5px #ffffff;
@@ -30,10 +30,11 @@ header {
 }
 header > div.oval {
   box-sizing: border-box;
-  border-radius: 20px;
+  border-radius: 25px;
   border: 1px solid #999999;
   box-shadow: 2px 2px 0px #cccccc;
   text-align: left;
+  background-color: #ffffff;
 }
 header > div.oval a {
   color: #333333;
@@ -53,30 +54,30 @@ header > div.oval > h1 {
 }
 header > div.oval > h1 > a {
   display: block;
-  padding: 10px 10px 10px 45px;
+  padding: 12px 10px 12px 45px;
   background-repeat: no-repeat;
   background-image: url(/logo.svg);
   background-size: 30px 30px;
-  background-position: 7px 5px;
+  background-position: 7px 6px;
   border-radius: 20px 0px 0px 20px;
 }
 header > div.oval > a.about {
   float: right;
-  padding: 10px 20px 10px 10px;
+  padding: 12px 20px 12px 10px;
   border-radius: 0px 20px 20px 0px;
 }
 header > div.oval > nav > button {
   font: inherit;
   background-color: transparent;
   border: 0px;
-  padding: 10px 20px;
+  padding: 12px 20px;
   cursor: pointer;
   color: #333333;
 }
 header > div.oval > nav > button.current {
   background-color: #f1f8d0;
   text-shadow: 1px 1px 0px #ffffff;
-  padding: 10px 30px;
+  padding: 12px 30px;
   margin: 0px 10px;
   color: #000000;
 }
@@ -97,7 +98,8 @@ textarea.bigTextarea {
   width: 100%;
   resize: vertical;
   height: 40vh;
-  min-height: 2em;
+  line-height: 1.5em;
+  min-height: calc(1.5em + 22px);
   padding: 10px;
   box-sizing: border-box;
   border-radius: 4px;
@@ -150,7 +152,36 @@ main#mainInput div.langs > div.lang > select {
   box-sizing: border-box;
   border-radius: 4px;
   border: 1px solid #cccccc;
-  background-color: transparent;
+  background-color: #ffffff;
   cursor: pointer;
 }
 
+main#mainWork {
+  max-width: auto;
+  margin: 0px auto;
+  text-align: center;
+}
+
+main#mainOutput {
+  max-width: 900px;
+  margin: 0px auto;
+  text-align: center;
+}
+main#mainOutput textarea.bigTextarea {
+  margin-bottom: 40px;
+}
+main#mainOutput button#btnCopy {
+  font: inherit;
+  background-color: #eeeeee;
+  border: 0px;
+  cursor: pointer;
+  color: #000000;
+  border-radius: 100px;
+  box-shadow: 2px 2px 0px #cccccc; 
+  padding: 10px 40px;
+}
+main#mainOutput button#btnCopy:active {
+  position: relative;
+  top: 1px;
+  left: 1px;
+}

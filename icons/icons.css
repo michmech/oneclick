@@ -15,6 +15,10 @@ span.icon.arrow-right-long {
   mask-image: url(/arrow-right-long.svg);
   -webkit-mask-image: url(/arrow-right-long.svg);
 }
+span.icon.copy {
+  mask-image: url(/copy.svg);
+  -webkit-mask-image: url(/copy.svg);
+}
 
 
 
