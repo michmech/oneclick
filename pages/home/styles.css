@@ -1,21 +1,156 @@
-textarea {
-  font: inherit;
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,700;1,400;1,700&display=swap');
+*:focus {
+  outline-color: #d24a4a;
+  outline-offset: 4px;
+  outline-style: dotted;
+  outline-width: 2px;
+}
+body {
+  font-family: 'IBM Plex Sans', sans-serif;
+  background-color: #ffffff;
+  margin: 0; padding: 35px;
+  font-size: 1rem;
+  color: #000000;
+  width: 100%;
   box-sizing: border-box;
+  padding-top: 100px;
+  user-select: none;
+}
+
+header {
+  position: fixed;
+  top: 0px;
+  left: 0px;
+  right: 0px;
+  background-color: #ffffff;
+  box-sizing: border-box;
+  padding: 20px 20px 0px 20px;
+  box-shadow: 0px 5px 5px #ffffff;
+  font-size: 0.9em;
+}
+header > div.oval {
+  box-sizing: border-box;
+  border-radius: 20px;
+  border: 1px solid #999999;
+  box-shadow: 2px 2px 0px #cccccc;
+  text-align: left;
+}
+header > div.oval a {
+  color: #333333;
+  text-decoration: none;
+}
+header > div.oval a:active {
+  position: relative;
+  top: 1px;
+  left: 1px;
+}
+header > div.oval > h1 {
+  float: left;
+  font-size: 1em;
+  font-weight: bold;
+  margin: 0px;
+  margin-right: 10px;
+}
+header > div.oval > h1 > a {
+  display: block;
+  padding: 10px 10px 10px 45px;
+  background-repeat: no-repeat;
+  background-image: url(/logo.svg);
+  background-size: 30px 30px;
+  background-position: 7px 5px;
+  border-radius: 20px 0px 0px 20px;
+}
+header > div.oval > a.about {
+  float: right;
+  padding: 10px 20px 10px 10px;
+  border-radius: 0px 20px 20px 0px;
+}
+header > div.oval > nav > button {
+  font: inherit;
+  background-color: transparent;
+  border: 0px;
+  padding: 10px 20px;
+  cursor: pointer;
+  color: #333333;
+}
+header > div.oval > nav > button.current {
+  background-color: #f1f8d0;
+  text-shadow: 1px 1px 0px #ffffff;
+  padding: 10px 30px;
+  margin: 0px 10px;
+  color: #000000;
+}
+header > div.oval > nav > button:active {
+  position: relative;
+  top: 1px;
+  left: 1px;
+}
+header > div.oval > nav > button:disabled {
+  color: #999999;
+  cursor: default;
+  top: 0px !important;
+  left: 0px !important;
+}
+
+textarea.bigTextarea {
+  font: inherit;
   width: 100%;
   resize: vertical;
-  height: 10em;
+  height: 40vh;
   min-height: 2em;
-}
-input.long {
-  font: inherit;
+  padding: 10px;
   box-sizing: border-box;
+  border-radius: 4px;
+  border: 1px solid #cccccc;
+  box-shadow: inset 1px 1px 0px #aaaaaa;
+}
+button.bigButton {
+  font: inherit;
+  font-weight: bold;
+  background-color: #5fbcd3;
+  border: 0px;
+  min-width: 125px;
+  height: 125px;
+  cursor: pointer;
+  color: #ffffff;
+  border-radius: 100px;
+  box-shadow: 2px 2px 0px #cccccc;
+}
+button.bigButton:active {
+  position: relative;
+  top: 1px;
+  left: 1px;
+}
+
+main#mainInput {
+  max-width: 900px;
+  margin: 0px auto;
+  text-align: center;
+}
+main#mainInput div.langs {
+  display: grid;
+  grid-template-columns: calc(50% - 30px) 60px calc(50% - 30px);
+  box-sizing: border-box;
+  max-width: 600px;
+  margin: 40px auto;
+}
+main#mainInput div.langs > div.arrow {
+  padding-top: 2.5em;
+} 
+main#mainInput div.langs > div.lang > label {
+  display: table;
+  margin-bottom: 10px;
+  color: #666666;
+  font-size: 0.9em;
+}
+main#mainInput div.langs > div.lang > select {
   width: 100%;
-}
-input.short {
   font: inherit;
+  padding: 7px 10px;
   box-sizing: border-box;
-  width: 10em;
+  border-radius: 4px;
+  border: 1px solid #cccccc;
+  background-color: transparent;
+  cursor: pointer;
 }
-button {
-  font: inherit;
-}
+

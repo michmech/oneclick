@@ -11,6 +11,14 @@ span.icon {
   vertical-align: middle;
   background-color: #333333;
 }
+span.icon.arrow-right-long {
+  mask-image: url(/arrow-right-long.svg);
+  -webkit-mask-image: url(/arrow-right-long.svg);
+}
+
+
+
+
 span.icon.angle-down {
   mask-image: url(/angle-down.svg);
   -webkit-mask-image: url(/angle-down.svg);

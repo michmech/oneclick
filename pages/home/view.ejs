@@ -8,19 +8,19 @@
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
     <link rel="manifest" href="/site.webmanifest">
-    <meta property="og:image" content="<%-process.env.URLSTART%>/shareable.jpg" />
-    <meta name="twitter:image" content="<%-process.env.URLSTART%>/shareable.jpg" />
+    <meta property="og:image" content="<%-process.env.URLSTART%>/shareable.png" />
+    <meta name="twitter:image" content="<%-process.env.URLSTART%>/shareable.png" />
 
     <!--metadata-->
     <meta property="og:site_name" content="One-Click Postediting" />
     <meta name="twitter:card" content="summary" />
     <meta name="keywords" content="" />
-    <title>One-Click Postediting</title>
-    <meta property="og:title" content="One-Click Postediting" />
-    <meta name="twitter:title" content="One-Click Postediting" />
-    <meta name="description" content="A proof-of-concept app for one-click postediting, an experimental technique to (hopefully) make machine translation postediting less boring". />
-    <meta property="og:description" content="A proof-of-concept app for one-click postediting, an experimental technique to (hopefully) make machine translation postediting less boring"." />
-    <meta name="twitter:description" content="A proof-of-concept app for one-click postediting, an experimental technique to (hopefully) make machine translation postediting less boring"." />
+    <title>Oneclick</title>
+    <meta property="og:title" content="Oneclick" />
+    <meta name="twitter:title" content="Oneclick" />
+    <meta name="description" content="A proof-of-concept app for one-click postediting of machine translation" />
+    <meta property="og:description" content="A proof-of-concept app for one-click postediting machine translation" />
+    <meta name="twitter:description" content="A proof-of-concept app for one-click postediting machine translation" />
     <meta property="og:url" content="<%-process.env.URLSTART%>/" />
     <meta name="twitter:url" content="<%-process.env.URLSTART%>/" />
 
@@ -30,31 +30,44 @@
     <script src="/home/scripts.js"></script>
   </head>
   <body>
-    <h1>One-Click Postediting</h1>
+    
+    <header>
+      <div class="oval">
+        <h1><a href="/">Oneclick</a></h1>
+        <a class="about" href="#">About</a>
+        <nav>
+          <button id="btnInput" class="current">1. Input</button>
+          <button id="btnPostedit" disabled>2. Postedit</button>
+          <button id="btnOutput" disabled>3. Output</button>
+        </nav>
+      </div>
+    </header>
 
-    <form name="translation">
-      <h2>Translation</h2>
-      <textarea name="input" spellcheck="false"></textarea>
-      <button>Translate!</button>
-      <textarea name="output" spellcheck="false" style="white-space:nowrap"></textarea>
-    </form>
+    <main id="mainInput">
+      <textarea class="bigTextarea" spellcheck="false"></textarea>
+      <div class="langs">
+        <div class="lang">
+          <label for="srcLang">Source language</label>
+          <select id="srcLang">
+            <option value="en">English</option>
+          </select>
+        </div>
+        <div class="arrow">
+          <span class="icon arrow-right-long"></span>
+        </div>
+        <div class="lang">
+          <label for="trgLang">Target language</label>
+          <select id="trgLang">
+            <option value="de">German</option>
+          </select>
+        </div>
+      </div>
+      <button class="bigButton">Translate</button>
+    </main>
 
-    <form name="suggestification">
-      <h2>Suggestification</h2>
-      <input class="long" name="input" spellcheck="false"/>   
-      <button>Suggestify!</button>
-      <textarea name="output" spellcheck="false" style="white-space:nowrap"></textarea>
-    </form>
 
-    <form name="retranslation">
-      <h2>Retranslation</h2>
-      <input class="long" name="input" spellcheck="false"/>   
-      Change the translation of <input class="short" name="source_word" spellcheck="false"/>
-      from <input class="short" name="target_word_from" spellcheck="false"/>
-      into <input class="short" name="target_word_into" spellcheck="false"/>
-      <button>Retranslate!</button>
-      <input name="output" class="long" spellcheck="false"/>
-    </form>
+
+
 
   </body>
 </html>

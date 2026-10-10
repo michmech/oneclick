@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+    <link rel="manifest" href="/site.webmanifest">
+
+    <!--metadata-->
+    <title>Oneclick</title>
+
+    <!--scripts etc.-->
+    <link rel="stylesheet" href="/icons.css"/>
+    <link rel="stylesheet" href="/test/styles.css"/>
+    <script src="/test/scripts.js"></script>
+  </head>
+  <body>
+    
+    <form name="translation">
+      <h2>Translation</h2>
+      <textarea name="input" spellcheck="false"></textarea>
+      <button>Translate!</button>
+      <textarea name="output" spellcheck="false" style="white-space:nowrap"></textarea>
+    </form>
+
+    <form name="suggestification">
+      <h2>Suggestification</h2>
+      <input class="long" name="input" spellcheck="false"/>   
+      <button>Suggestify!</button>
+      <textarea name="output" spellcheck="false" style="white-space:nowrap"></textarea>
+    </form>
+
+    <form name="retranslation">
+      <h2>Retranslation</h2>
+      <input class="long" name="input" spellcheck="false"/>   
+      Change the translation of <input class="short" name="source_word" spellcheck="false"/>
+      from <input class="short" name="target_word_from" spellcheck="false"/>
+      into <input class="short" name="target_word_into" spellcheck="false"/>
+      <button>Retranslate!</button>
+      <input name="output" class="long" spellcheck="false"/>
+    </form>
+
+  </body>
+</html>
