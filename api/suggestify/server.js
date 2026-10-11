@@ -1,5 +1,6 @@
 import OpenAI from "openai";
 const openai = new OpenAI({apiKey: process.env.OPENAI_APIKEY});
+import cache from '../../cache/cache.js'; 
 
 export default function(app){
 
@@ -8,19 +9,43 @@ export default function(app){
     let success = false;
     let output = "";
 
+    const cache_type = "suggestify-en-de";
+    const cache_input = source + "=" + target;
+    const cached_output = cache.tryget(cache_type, cache_input);
+    if(cached_output){
+      global.setTimeout(() => {
+        res.json({success: true, output: cached_output});
+      }, 1000);
+      return;
+    }
+
     const system_prompt = `
-      The user will give you a source text in English and its translation in German. Use square brackets to mark up individual words in the source text and the translation, and add indexes to them to align them across the two languages, like in the following example.
+      The user will give you a source text in English and its translation in German.
+      Use square brackets to mark up individual words in the source text and the translation,
+      and add indexes to them to align them across the two languages, like in the following example.
 
-      Example source text: [Once]:1 [recovered]:2 [from]:3 [COVID-19]:4, [can]:5 [you]:6 be [infected]:7 [again]:8?
-      Example translation: [Können]:5 [Sie]:6 [nach]:1 der [Genesung]:2 [von]:3 [COVID-19]:4 [erneut]:8 [infiziert]:7 werden?
+      [Once]:1 [recovered]:2 [from]:3 [COVID-19]:4, [can]:5 [you]:6 be [infected]:7 [again]:8?
+      [Können]:5 [Sie]:6 [nach]:1 der [Genesung]:2 [von]:3 [COVID-19]:4 [erneut]:8 [infiziert]:7 werden?
 
+      Do make any changes to the source and the translation except for the square brackets and the indexes. 
       It's OK to leave some words unmarked and unaligned if there is no obvious equivalent for them in the other language.
 
-      Then, take a look at each word you have marked in the source text and suggest up to five alternative translations for it, like in the following example:
+      Then, take a look at each word you have marked in the source text
+      and suggest up to five alternative translations for it, like in the following example:
 
       2: Erholung, genesen, sich erholen
       7: sich anstecken
       8: wieder, noch mal, noch einmal
+
+      Your output should look just like this example:
+      
+      [Once]:1 [recovered]:2 [from]:3 [COVID-19]:4, [can]:5 [you]:6 be [infected]:7 [again]:8?
+      [Können]:5 [Sie]:6 [nach]:1 der [Genesung]:2 [von]:3 [COVID-19]:4 [erneut]:8 [infiziert]:7 werden?
+      2: Erholung, genesen, sich erholen
+      7: sich anstecken
+      8: wieder, noch mal, noch einmal
+      
+      Do not add any formatting, commentary or explanations to your output.
     `;
     const user_prompt = `
       Source text: ${source}
@@ -54,6 +79,7 @@ export default function(app){
     }
 
     res.json({success, output});
+    cache.save(cache_type, cache_input, output);
   });
   
 }

@@ -1,5 +1,6 @@
 import OpenAI from "openai";
 const openai = new OpenAI({apiKey: process.env.OPENAI_APIKEY});
+import cache from '../../cache/cache.js'; 
 
 export default function(app){
 
@@ -7,6 +8,16 @@ export default function(app){
     const { source, target, source_word, target_word_from, target_word_into } = req.body;
     let success = false;
     let output = "";
+
+    const cache_type = "retranslate-en-de";
+    const cache_input = source + "=" + target + "=" + source_word + "=" + target_word_from + "=" + target_word_into;
+    const cached_output = cache.tryget(cache_type, cache_input);
+    if(cached_output){
+      global.setTimeout(() => {
+        res.json({success: true, output: cached_output});
+      }, 1000);
+      return;
+    }
 
     const system_prompt = `
       You are post-editing a translation from English to German.
@@ -47,6 +58,7 @@ export default function(app){
     }
 
     res.json({success, output});
-  });
+    cache.save(cache_type, cache_input, output);
+   });
   
 }

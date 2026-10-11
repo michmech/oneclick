@@ -6,25 +6,3 @@ c-posteditor {
   margin-right: auto;
 }
 
-c-posteditor > div.segment {
-  display: grid;
-  grid-template-columns: calc(50% - 5px) calc(50% - 5px);
-  column-gap: 10px;
-  padding-top: 5px;
-  padding-bottom: 5px;
-}
-c-posteditor > div.segment > div {
-  padding: 10px;
-  line-height: 1.5em;
-  box-sizing: border-box;
-  border: 1px solid #cccccc;
-  border-radius: 4px;
-}
-c-posteditor > div.segment > div.source {
-  text-align: right;
-  text-wrap: balance;
-}
-c-posteditor > div.segment > div.target {
-  box-shadow: inset 1px 1px 0px #aaaaaa;
-  background-color: #ffffff;
-}

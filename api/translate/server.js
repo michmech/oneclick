@@ -12,7 +12,9 @@ export default function(app){
     const cache_type = "translate-en-de";
     const cached_output = cache.tryget(cache_type, source_text);
     if(cached_output){
-      res.json({success: true, output: cached_output});
+      global.setTimeout(() => {
+        res.json({success: true, output: cached_output});
+      }, 1000);
       return;
     }
 
@@ -58,7 +60,6 @@ export default function(app){
     }
 
     res.json({success, output});
-
     cache.save(cache_type, source_text, output);
   });
   

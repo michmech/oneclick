@@ -1,0 +1,50 @@
+c-segment {
+  display: grid;
+  grid-template-columns: calc(50% - 5px) calc(50% - 5px);
+  column-gap: 10px;
+  padding-top: 5px;
+  padding-bottom: 5px;
+  position: relative;
+}
+c-segment.working > span.working {
+  background-image: url(/home/preloader.gif);
+  height: 10px;
+  width: 200px;
+  background-size: auto 10px;
+  background-repeat: no-repeat;
+  background-position: bottom right;
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+}
+c-segment > div {
+  padding: 10px;
+  line-height: 1.5em;
+  box-sizing: border-box;
+  border: 1px solid #cccccc;
+  border-radius: 4px;
+}
+c-segment > div.source {
+  text-align: right;
+  text-wrap: balance;
+}
+c-segment > div.target {
+  box-shadow: inset 1px 1px 0px #aaaaaa;
+  background-color: #ffffff;
+}
+c-segment.not_initialised > div > div.text {
+  color: #666666;
+}
+c-segment.working > div > div.text {
+  color: #666666;
+}
+c-segment > div > div.text > span.word {
+  cursor: pointer;
+}
+c-segment > div > div.text > span.word:hover {
+  color: #333333;
+}
+c-segment > div > div.text > span.word.hilited {
+  background-color: #fff6cc;
+  color: #000000;
+}
