@@ -1,5 +1,6 @@
 import OpenAI from "openai";
 const openai = new OpenAI({apiKey: process.env.OPENAI_APIKEY});
+import cache from '../../cache/cache.js'; 
 
 export default function(app){
 
@@ -7,6 +8,13 @@ export default function(app){
     const { source_text } = req.body;
     let success = false;
     let output = "";
+
+    const cache_type = "translate-en-de";
+    const cached_output = cache.tryget(cache_type, source_text);
+    if(cached_output){
+      res.json({success: true, output: cached_output});
+      return;
+    }
 
     const system_prompt = `
       The user will give you a text to translate from English into German.
@@ -50,6 +58,8 @@ export default function(app){
     }
 
     res.json({success, output});
+
+    cache.save(cache_type, source_text, output);
   });
   
 }
