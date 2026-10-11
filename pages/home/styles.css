@@ -104,8 +104,8 @@ textarea.bigTextarea {
   width: 100%;
   resize: vertical;
   height: 40vh;
-  line-height: 1.5em;
-  min-height: calc(1.5em + 22px);
+  line-height: 1.75em;
+  min-height: calc(1.75em + 22px);
   padding: 10px;
   box-sizing: border-box;
   border-radius: 4px;

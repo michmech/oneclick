@@ -27,7 +27,6 @@ export default function(app){
       [Once]:1 [recovered]:2 [from]:3 [COVID-19]:4, [can]:5 [you]:6 be [infected]:7 [again]:8?
       [Können]:5 [Sie]:6 [nach]:1 der [Genesung]:2 [von]:3 [COVID-19]:4 [erneut]:8 [infiziert]:7 werden?
 
-      Do make any changes to the source and the translation except for the square brackets and the indexes. 
       It's OK to leave some words unmarked and unaligned if there is no obvious equivalent for them in the other language.
 
       Then, take a look at each word you have marked in the source text
@@ -46,6 +45,9 @@ export default function(app){
       8: wieder, noch mal, noch einmal
       
       Do not add any formatting, commentary or explanations to your output.
+
+      Do make any changes to the source text and the translation except for the square brackets and the indexes. 
+      The source text and the tranlation as you output them must byte-identical to the user's input, except the square brackets and the indexes.
     `;
     const user_prompt = `
       Source text: ${source}

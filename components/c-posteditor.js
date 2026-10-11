@@ -11,6 +11,9 @@ export class CPosteditor extends HTMLElement {
         document.querySelectorAll("span.word.hilited").forEach(span => {
           span.classList.remove("hilited");
         });
+        document.querySelectorAll("div.suggestions").forEach(div => {
+          div.innerHTML = "";
+        });
       }
     });
   }

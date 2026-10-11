@@ -4,10 +4,10 @@ export class CSegment extends HTMLElement {
     super();
     this.is_initialised = false;
     this.suggestions = {};
+    this.last_hilited_word = null; //a <span class="word">
   }
 
   connectedCallback(){
-    this.classList.add("not_initialised");
   }
 
   set(source, target){
@@ -17,6 +17,7 @@ export class CSegment extends HTMLElement {
       </div>
       <div class="target">
         <div class="text" contenteditable="plaintext-only" spellcheck="false">${target.trim()}</div>
+        <div class="suggestions"></div>
       </div>
       <span class="working"></span>
     `;
@@ -29,15 +30,14 @@ export class CSegment extends HTMLElement {
   }
 
   async initialise(callback){
-    this.classList.add("working");
     await this.#suggestify();
     this.is_initialised = true;
-    this.classList.remove("working");
-    this.classList.remove("not_initialised");
     callback();
   }
 
   async #suggestify(){
+    this.classList.add("working-quietly");
+
     const source = this.querySelector("div.source div.text").innerText;
     const target = this.querySelector("div.target div.text").innerText;
     const response = await fetch("/api/suggestify", {
@@ -59,6 +59,8 @@ export class CSegment extends HTMLElement {
         spanWord.addEventListener("click", this.#clickWord);
       });
     }
+
+    this.classList.remove("working-quietly");
   };
 
   #parse(output){
@@ -81,7 +83,10 @@ export class CSegment extends HTMLElement {
   }
 
   #markup(text, suggestions){
-    const html = text.replace(/\[([^\]]+)\](:([0-9]+(\,[0-9]+)*))?/g, ($0, $1, $2, $3) => {
+    text = text.replace(/([^ \[\]]+):([0-9]+)/g, ($0, $1, $2) => {
+      return `[${$1}]:${$2}`; //fix OpenAI's common formatting brainfart; missing square brackets
+    });
+    const html = text.replace(/\[([^\[\]]+)\](:([0-9]+(\,[0-9]+)*))?/g, ($0, $1, $2, $3) => {
       if($3){
         let has_suggestions = false;
         $3.split(",").map(x => parseInt(x)).map(i => { if(suggestions[i]) has_suggestions=true; });
@@ -93,11 +98,15 @@ export class CSegment extends HTMLElement {
   }
 
   #keyup(ev){
+    const _this = ev.target.closest("c-segment");
+    
     document.querySelectorAll("span.word.hilited").forEach(span => {
       span.classList.remove("hilited");
     });
+    document.querySelectorAll("div.suggestions").forEach(div => {
+      div.innerHTML = "";
+    });
     
-    const _this = ev.target.closest("c-segment");
     
     const sel = document.getSelection();
     const range = sel.getRangeAt(0);
@@ -108,14 +117,19 @@ export class CSegment extends HTMLElement {
   }
 
   #clickWord(ev){
+    const _this = ev.target.closest("c-segment");
+
     document.querySelectorAll("span.word.hilited").forEach(span => {
       span.classList.remove("hilited");
     });
+    document.querySelectorAll("div.suggestions").forEach(div => {
+      div.innerHTML = "";
+    });
 
     const spanWord = ev.target.closest("span.word");
+    _this.last_hilited_word = spanWord;
     const indexes = spanWord.getAttribute("data-indexes").split(",").map(x => parseInt(x));
     
-    const _this = spanWord.closest("c-segment");
     _this.querySelectorAll("span.word").forEach(span => {
       const local_indexes = span.getAttribute("data-indexes").split(",").map(x => parseInt(x));
       if( indexes.some(i => local_indexes.includes(i)) ){
@@ -125,12 +139,65 @@ export class CSegment extends HTMLElement {
 
     indexes.forEach(index => {
       if(_this.suggestions[index]){
-        console.log(_this.suggestions[index]);
+        _this.suggestions[index].forEach(sugg => {
+          _this.querySelector("div.suggestions").innerHTML+=`<button>${sugg}</button>`;
+        });
       }
+    });
+    _this.querySelectorAll("div.suggestions button").forEach(but => {
+      but.addEventListener("click", _this.#clickSuggestion)
     });
   }
 
+  #clickSuggestion(ev){
+    const _this = ev.target.closest("c-segment");
 
+    const button = ev.target.closest("button");
+    const target_word_into = button.innerText;
 
+    const indexes = _this.last_hilited_word.getAttribute("data-indexes").split(",").map(x => parseInt(x));
+    let target_word_from = "";
+    _this.querySelectorAll("div.target span.word").forEach(span => {
+      const local_indexes = span.getAttribute("data-indexes").split(",").map(x => parseInt(x));
+      if( indexes.some(i => local_indexes.includes(i)) ){
+        if(target_word_from) target_word_from += " ";
+        target_word_from += span.innerText;
+      }
+    });
+    let source_word = "";
+    _this.querySelectorAll("div.source span.word").forEach(span => {
+      const local_indexes = span.getAttribute("data-indexes").split(",").map(x => parseInt(x));
+      if( indexes.some(i => local_indexes.includes(i)) ){
+        if(source_word) source_word += " ";
+        source_word += span.innerText;
+      }
+    });
+
+    const source = _this.querySelector("div.source div.text").innerText;
+    const target = _this.querySelector("div.target div.text").innerText;
+    
+    _this.#retranslate(source, target, source_word, target_word_from, target_word_into);
+  }
+
+  async #retranslate(source, target, source_word, target_word_from, target_word_into){
+    this.classList.add("working");
+
+    const response = await fetch("/api/retranslate", {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({source, target, source_word, target_word_from, target_word_into}),
+    });
+    if(!response.ok) {
+      console.log("Error:", response.status);
+      return;    
+    }
+    const result = await response.json();
+    this.querySelector("div.source div.text").innerText = source;
+    this.querySelector("div.target div.text").innerText = result.output;
+
+    this.classList.remove("working");
+    this.#suggestify();
+  }
+  
 }
 customElements.define("c-segment", CSegment);
