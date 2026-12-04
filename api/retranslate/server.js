@@ -21,19 +21,16 @@ export default function(app){
     }
 
     const system_prompt = `
-      You are post-editing a translation from a source language into a target language.
+      You are post-editing a translation from ${langs.getName(source_lang)} into ${langs.getName(target_lang)}.
       Please look at the source text and its translation the user will give you,
       and change the translation as requested by the user.
       Output the changed translation only.
-    `;
+    `.replace(/\n\s*/g, "\n").trim();
     const user_prompt = `
-      Source language: ${langs.getName(source_lang)}
-      Target language: ${langs.getName(target_lang)}
-
       Source text: ${source}
       Translation: ${target}
       Requested change: Translate “${source_word}” as “${target_word_into}” instead of “${target_word_from}”. 
-    `;
+    `.replace(/\n\s*/g, "\n").trim();
 
     const params = {
       model: "gpt-6-luna",

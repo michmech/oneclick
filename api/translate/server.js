@@ -20,25 +20,19 @@ export default function(app){
     }
 
     const system_prompt = `
-      The user will give you a text to translate from a source language into a target language.
+      The user will give you a text to translate from ${langs.getName(source_lang)} into ${langs.getName(target_lang)}.
       After you have translated it, divide both the original text and your translation into sentences
       or sentence-like segments, and align them sentence-to-sentence.
       Output each pair of original sentence and translated sentence on its own line, separated by an equals sign.
-      Example (assuming the source language is English and the target language is German):
+      Example:
       
       Just a quick note for new parents: = Für die neuen Eltern noch zur Info:
       There is a WhatsApp group for the Blue Group. = Es gibt eine WhatsApp-Gruppe der blauen Gruppe.
       Its primary purpose is to organize matters related to the group. = Diese dient in erster Linie dazu, Dinge rund um die Gruppe zu organisieren.
 
       Output the aligned sentences only.
-    `;
-    const user_prompt = `
-      Source language: ${langs.getName(source_lang)}
-      Target language: ${langs.getName(target_lang)}
-      Text to translate:
-
-      ${source_text}
-    `;
+    `.replace(/\n\s*/g, "\n").trim();
+    const user_prompt = source_text;
 
     const params = {
       model: "gpt-6-luna",
