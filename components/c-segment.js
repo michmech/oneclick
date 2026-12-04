@@ -38,12 +38,14 @@ export class CSegment extends HTMLElement {
   async #suggestify(){
     this.classList.add("working-quietly");
 
+    const source_lang = document.querySelector("#mainInput select#srcLang").value;
+    const target_lang = document.querySelector("#mainInput select#trgLang").value;
     const source = this.querySelector("div.source div.text").innerText;
     const target = this.querySelector("div.target div.text").innerText;
     const response = await fetch("/api/suggestify", {
       method: "POST",
       headers: {"Content-Type": "application/json"},
-      body: JSON.stringify({source, target}),
+      body: JSON.stringify({source_lang, target_lang, source, target}),
     });
     if(!response.ok) {
       console.log("Error:", response.status);
@@ -182,10 +184,13 @@ export class CSegment extends HTMLElement {
   async #retranslate(source, target, source_word, target_word_from, target_word_into){
     this.classList.add("working");
 
+    const source_lang = document.querySelector("#mainInput select#srcLang").value;
+    const target_lang = document.querySelector("#mainInput select#trgLang").value;
+
     const response = await fetch("/api/retranslate", {
       method: "POST",
       headers: {"Content-Type": "application/json"},
-      body: JSON.stringify({source, target, source_word, target_word_from, target_word_into}),
+      body: JSON.stringify({source_lang, target_lang, source, target, source_word, target_word_from, target_word_into}),
     });
     if(!response.ok) {
       console.log("Error:", response.status);

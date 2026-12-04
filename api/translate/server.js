@@ -1,15 +1,16 @@
 import OpenAI from "openai";
 const openai = new OpenAI({apiKey: process.env.OPENAI_APIKEY});
 import cache from '../../cache/cache.js'; 
+import {langs} from "../../components/langs.js"; 
 
 export default function(app){
 
   app.post("/api/translate", async function(req, res){
-    const { source_text } = req.body;
+    const { source_lang, target_lang, source_text } = req.body;
     let success = false;
     let output = "";
 
-    const cache_type = "translate-en-de";
+    const cache_type = "translate-"+source_lang+"-"+target_lang+"";
     const cached_output = cache.tryget(cache_type, source_text);
     if(cached_output){
       global.setTimeout(() => {
@@ -19,11 +20,11 @@ export default function(app){
     }
 
     const system_prompt = `
-      The user will give you a text to translate from English into German.
+      The user will give you a text to translate from a source language into a target language.
       After you have translated it, divide both the original text and your translation into sentences
       or sentence-like segments, and align them sentence-to-sentence.
       Output each pair of original sentence and translated sentence on its own line, separated by an equals sign.
-      Example:
+      Example (assuming the source language is English and the target language is German):
       
       Just a quick note for new parents: = Für die neuen Eltern noch zur Info:
       There is a WhatsApp group for the Blue Group. = Es gibt eine WhatsApp-Gruppe der blauen Gruppe.
@@ -31,7 +32,13 @@ export default function(app){
 
       Output the aligned sentences only.
     `;
-    const user_prompt = source_text;
+    const user_prompt = `
+      Source language: ${langs.getName(source_lang)}
+      Target language: ${langs.getName(target_lang)}
+      Text to translate:
+
+      ${source_text}
+    `;
 
     const params = {
       model: "gpt-6-luna",

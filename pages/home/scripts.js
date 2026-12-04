@@ -1,4 +1,20 @@
 window.addEventListener("load", () => {
+  
+  import("/langs.js").then(module => {
+    const sel1 = document.querySelector("#mainInput select#srcLang");
+    const sel2 = document.querySelector("#mainInput select#trgLang");
+    module.langs.list.forEach(lang => {
+      [sel1, sel2].forEach(sel => {
+        const option = document.createElement("option");
+        option.value = lang.code;
+        option.innerText = lang.name;
+        sel.appendChild(option);
+      });
+    });
+    sel1.value = "en";
+    sel2.value = "de";
+  });
+
   document.querySelector("#btnInput").addEventListener("click", ()=>{ revealStep("Input") });
   document.querySelector("#btnWork").addEventListener("click", ()=>{ revealStep("Work") });
   document.querySelector("#btnOutput").addEventListener("click", finish);
@@ -28,11 +44,13 @@ function revealStep(nick){
 async function translate(){
   revealStep("Wait");
 
+  const source_lang = document.querySelector("#mainInput select#srcLang").value;
+  const target_lang = document.querySelector("#mainInput select#trgLang").value;
   const source_text = document.querySelector("#mainInput textarea.bigTextarea").value;
   const response = await fetch("/api/translate", {
     method: "POST",
     headers: {"Content-Type": "application/json"},
-    body: JSON.stringify({source_text}),
+    body: JSON.stringify({source_lang, target_lang, source_text}),
   });
   if(!response.ok) {
     console.log("Error:", response.status);
