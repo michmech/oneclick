@@ -34,8 +34,6 @@ app.do404 = function(req, res){
 //Hook up our webpage-serving endpoints:
 import home_page from "./pages/home/server.js";
   home_page(app);
-import test_page from "./pages/test/server.js";
-  test_page(app);
 
 //Hook up our API endpoints:
 import translate_api from "./api/translate/server.js";

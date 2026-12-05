@@ -25,12 +25,12 @@ export default function(app){
       Please look at the source text and its translation the user will give you,
       and change the translation as requested by the user.
       Output the changed translation only.
-    `.replace(/\n\s*/g, "\n").trim();
+    `.replace(/\n[ \t]*/g, "\n").trim();
     const user_prompt = `
       Source text: ${source}
       Translation: ${target}
       Requested change: Translate “${source_word}” as “${target_word_into}” instead of “${target_word_from}”. 
-    `.replace(/\n\s*/g, "\n").trim();
+    `.replace(/\n[ \t]*/g, "\n").trim();
 
     const params = {
       model: "gpt-6-luna",
@@ -57,6 +57,17 @@ export default function(app){
       success = true;
       output = response.output_text;
     }
+
+    console.log();
+    console.log("===");
+    console.log("SYSTEM PROMPT:");
+    console.log(system_prompt);
+    console.log("---");
+    console.log("USER PROMPT:");
+    console.log(user_prompt);
+    console.log("---");
+    console.log("RESPONSE:");
+    console.log(output);
 
     res.json({success, output});
     cache.save(cache_type, cache_input, output);

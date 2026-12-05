@@ -25,35 +25,29 @@ export default function(app){
       Use square brackets to mark up individual words in the source text and the translation,
       and add indexes to them to align them across the two languages, like in the following example:
 
-      [Once]:1 [recovered]:2 [from]:3 [COVID-19]:4, [can]:5 [you]:6 be [infected]:7 [again]:8?
-      [Können]:5 [Sie]:6 [nach]:1 der [Genesung]:2 [von]:3 [COVID-19]:4 [erneut]:8 [infiziert]:7 werden?
+      ${langs.getLang(source_lang).targets[target_lang].promptExample2.trim()}
 
       It's OK to leave some words unmarked and unaligned if there is no obvious equivalent for them in the other language.
 
       Then, take a look at each word you have marked in the ${langs.getName(source_lang)} text
       and suggest up to three alternative ${langs.getName(target_lang)} translations for it, like in the following example:
 
-      2: Erholung, genesen, sich erholen
-      7: sich anstecken
-      8: wieder, noch mal, noch einmal
+      ${langs.getLang(source_lang).targets[target_lang].promptExample3.trim()}
 
       Your output should look like this example:
       
-      [Once]:1 [recovered]:2 [from]:3 [COVID-19]:4, [can]:5 [you]:6 be [infected]:7 [again]:8?
-      [Können]:5 [Sie]:6 [nach]:1 der [Genesung]:2 [von]:3 [COVID-19]:4 [erneut]:8 [infiziert]:7 werden?
-      2: Erholung, genesen, sich erholen
-      7: sich anstecken
-      8: wieder, noch mal, noch einmal
+      ${langs.getLang(source_lang).targets[target_lang].promptExample2.trim()}
+      ${langs.getLang(source_lang).targets[target_lang].promptExample3.trim()}
       
       Do not add any formatting, commentary or explanations to your output.
 
       Do make any changes to the source text and the translation except for the square brackets and the indexes. 
       The source text and the translation as you output them must byte-identical to the user's input, except the square brackets and the indexes.
-    `.replace(/\n\s*/g, "\n").trim();
+    `.replace(/\n[ \t]*/g, "\n").trim();
     const user_prompt = `
       Source text: ${source}
       Translation: ${target}
-    `.replace(/\n\s*/g, "\n").trim();
+    `.replace(/\n[ \t]*/g, "\n").trim();
 
     const params = {
       model: "gpt-6.1-terra",
@@ -80,6 +74,17 @@ export default function(app){
       success = true;
       output = response.output_text;
     }
+
+    console.log();
+    console.log("===");
+    console.log("SYSTEM PROMPT:");
+    console.log(system_prompt);
+    console.log("---");
+    console.log("USER PROMPT:");
+    console.log(user_prompt);
+    console.log("---");
+    console.log("RESPONSE:");
+    console.log(output);
 
     res.json({success, output});
     cache.save(cache_type, cache_input, output);

@@ -23,17 +23,18 @@ export default function(app){
       The user will give you a text to translate from ${langs.getName(source_lang)} into ${langs.getName(target_lang)}.
       After you have translated it, divide both the original text and your translation into sentences
       or sentence-like segments, and align them sentence-to-sentence.
-      Output each pair of original sentence and translated sentence on its own line, separated by an equals sign.
+      Output each pair of ${langs.getName(source_lang)} sentence and ${langs.getName(target_lang)} sentence on its own line, separated by an equals sign.
       Example:
       
-      Just a quick note for new parents: = Für die neuen Eltern noch zur Info:
-      There is a WhatsApp group for the Blue Group. = Es gibt eine WhatsApp-Gruppe der blauen Gruppe.
-      Its primary purpose is to organize matters related to the group. = Diese dient in erster Linie dazu, Dinge rund um die Gruppe zu organisieren.
+      ${langs.getLang(source_lang).targets[target_lang].promptExample1.trim()}
+
+      Make sure that the sentence before the equals sign is in ${langs.getName(source_lang)}
+      and the sentence after the equals sign in ${langs.getName(target_lang)}.
 
       Output the aligned sentences only.
-    `.replace(/\n\s*/g, "\n").trim();
+    `.replace(/\n[ \t]*/g, "\n").trim();
     const user_prompt = source_text;
-
+    
     const params = {
       model: "gpt-6-luna",
       service_tier: "default",
@@ -59,6 +60,17 @@ export default function(app){
       success = true;
       output = response.output_text;
     }
+
+    console.log();
+    console.log("===");
+    console.log("SYSTEM PROMPT:");
+    console.log(system_prompt);
+    console.log("---");
+    console.log("USER PROMPT:");
+    console.log(user_prompt);
+    console.log("---");
+    console.log("RESPONSE:");
+    console.log(output);
 
     res.json({success, output});
     cache.save(cache_type, source_text, output);
